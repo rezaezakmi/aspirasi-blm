@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Aspirasi Mahasiswa - BLM STIT Assaidiyyah</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+
+    header {
+      background: #0d2c54;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #0d2c54;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #0d2c54;
+      color: white;
+      padding: 12px;
+      border: none;
+      width: 100%;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #144a8a;
+    }
+
+    .success {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0d2c54;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Aspirasi Mahasiswa</h1>
+  <p>BLM STIT Assaidiyyah - Parlemen Satya Wibawa</p>
+</header>
+
+<div class="container">
+  <h2>Sampaikan Aspirasi Anda</h2>
+  <p>Silakan isi form di bawah ini untuk menyampaikan kritik, saran, dan aspirasi demi kemajuan kampus.</p>
+
+  <div class="success" id="successMsg">
+    Aspirasi berhasil dikirim!
+  </div>
+
+  <form id="aspirasiForm">
+    <label>Nama (Opsional)</label>
+    <input type="text" id="nama">
+
+    <label>NIM (Opsional)</label>
+    <input type="text" id="nim">
+
+    <label>Program Studi</label>
+    <input type="text" id="prodi" required>
+
+    <label>Kategori</label>
+    <select id="kategori" required>
+      <option value="">-- Pilih --</option>
+      <option>Akademik</option>
+      <option>Fasilitas</option>
+      <option>Pelayanan</option>
+      <option>Kinerja Organisasi</option>
+      <option>Lainnya</option>
+    </select>
+
+    <label>Judul Aspirasi</label>
+    <input type="text" id="judul" required>
+
+    <label>Isi Aspirasi</label>
+    <textarea id="isi" rows="5" required></textarea>
+
+    <label>
+      <input type="checkbox" id="anonim"> Kirim sebagai anonim
+    </label>
+
+    <button type="submit">Kirim Aspirasi</button>
+  </form>
+</div>
+
+<footer>
+  <p>© 2026 BLM STIT Assaidiyyah - Parlemen Satya Wibawa</p>
+</footer>
+
+<script>
+  const form = document.getElementById("aspirasiForm");
+  const successMsg = document.getElementById("successMsg");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let data = {
+      nama: document.getElementById("anonim").checked ? "Anonim" : document.getElementById("nama").value,
+      nim: document.getElementById("nim").value,
+      prodi: document.getElementById("prodi").value,
+      kategori: document.getElementById("kategori").value,
+      judul: document.getElementById("judul").value,
+      isi: document.getElementById("isi").value,
+      tanggal: new Date().toLocaleString()
+    };
+
+    let aspirasi = JSON.parse(localStorage.getItem("aspirasi")) || [];
+    aspirasi.push(data);
+    localStorage.setItem("aspirasi", JSON.stringify(aspirasi));
+
+    successMsg.style.display = "block";
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
